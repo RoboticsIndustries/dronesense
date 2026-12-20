@@ -27,7 +27,9 @@ class Track:
 
     @property
     def bearing(self):
-        b = [h[2] for h in list(self.history)[-5:]]
+        b = [h[2] for h in list(self.history)[-5:] if h[2] is not None]
+        if not b:
+            return None
         return math.atan2(np.mean(np.sin(b)), np.mean(np.cos(b))) % (2 * math.pi)
 
     @property

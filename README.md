@@ -16,6 +16,15 @@ python run.py --seed 3 --seconds 60 # different random run
 
 ![radar](screenshot.png)
 
+## Cheap hardware version (~$35)
+
+ESP32 + one RX5808 receiver + a vibration motor, read over USB. Parts, wiring, flashing and testing are in **[hardware/CHEAP_BUILD.md](hardware/CHEAP_BUILD.md)**.
+
+```bash
+python live.py --fake                 # try it with no hardware
+python live.py --port /dev/cu.usbserial-0001
+```
+
 ## How it works
 
 | File | Job |
@@ -24,6 +33,8 @@ python run.py --seed 3 --seconds 60 # different random run
 | `dronesense/detect.py` | Finds signals above the noise floor, rejects channel spill and Wi-Fi, merges channels that sit a few MHz apart, estimates bearing (4-antenna power comparison) and rough range |
 | `dronesense/track.py` | One track per drone, signal-strength slope (dB/s) for closing speed, status (DIVING / APPROACHING / LOITERING / LEAVING), 0–100 threat score, vibration alert pattern |
 | `run.py` | Terminal output or a live polar "radar" with a threat list |
+| `live.py` | Same detector and tracker on real readings from the ESP32, and sends alert levels back to the motor |
+| `firmware/dronesense_esp32/` | ESP32 sketch: tunes the RX5808 over SPI, sweeps 40 channels, drives the motor |
 
 The demo scene has two attack drones (R3, B7), a loitering spotter (E2) and a drone passing at a distance (R7).
 

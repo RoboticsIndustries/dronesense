@@ -14,6 +14,8 @@ DT = 0.25  # seconds per sweep
 
 
 def compass(rad):
+    if rad is None:
+        return "?"
     dirs = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"]
     return dirs[int((math.degrees(rad) + 22.5) // 45) % 8]
 
@@ -28,7 +30,7 @@ def text_mode(scene, tracker, seconds, realtime):
             for tr in tracks:
                 print(f"   {tr.channel:<3} {tr.status:<11} threat {tr.threat:3d}  "
                       f"{tr.power:6.1f} dBm  ~{tr.range_m:5.0f} m  {compass(tr.bearing):<2} "
-                      f"({math.degrees(tr.bearing):3.0f} deg)  {tr.closing_db_s:+.2f} dB/s")
+                      f"{tr.closing_db_s:+.2f} dB/s")
             if realtime:
                 time.sleep(DT * 4)
 
